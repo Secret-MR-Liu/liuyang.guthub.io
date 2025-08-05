@@ -1,0 +1,407 @@
+/* ====================== 选手界面样式 ====================== */
+.player-container {
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-md);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.player-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+/* 顶部栏样式 */
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  background: rgba(25, 40, 65, 0.85);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  margin-bottom: var(--space-md);
+  animation: fadeInDown 0.8s ease;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.player-info .name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.player-info .score {
+  font-size: 1.4rem;
+  color: #ffd43b;
+  font-weight: 700;
+}
+
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.timer-label {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.timer {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.3);
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: 50px;
+  color: #ffd43b;
+  min-width: 160px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 主内容区样式 */
+.player-main-content {
+  display: flex;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 1400px;
+  z-index: 10;
+  height: calc(100vh - 200px);
+}
+
+/* 卡片样式 */
+.player-card {
+  background: rgba(25, 40, 65, 0.85);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.player-card-header {
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.player-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4dabf7;
+}
+
+.player-points {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: #ff6b6b;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 20px;
+}
+
+.player-question-content {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  flex-grow: 1;
+  padding: var(--space-md) 0;
+  animation: fadeIn 1s ease;
+}
+
+/* 选项样式 */
+.player-options-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.player-option {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.player-option:hover {
+  background: rgba(77, 171, 247, 0.15);
+  border-color: rgba(77, 171, 247, 0.5);
+  transform: translateY(-3px);
+}
+
+.player-option.selected {
+  background: rgba(77, 171, 247, 0.3);
+  border-color: #4dabf7;
+  box-shadow: 0 5px 15px rgba(77, 171, 247, 0.3);
+}
+
+.player-option-key {
+  font-weight: 700;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+/* 表单样式 */
+.player-answer-container {
+  margin-top: var(--space-md);
+}
+
+.player-text-answer, 
+.player-long-answer {
+  width: 100%;
+  padding: var(--space-md);
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: white;
+  margin-bottom: var(--space-md);
+  transition: var(--transition);
+  font-size: 1.1rem;
+}
+
+.player-text-answer:focus, 
+.player-long-answer:focus {
+  border-color: #4dabf7;
+  outline: none;
+}
+
+.player-long-answer {
+  height: 150px;
+  resize: vertical;
+}
+
+.player-submit-btn {
+  align-self: flex-start;
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4dabf7, #1c7ed6);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(28, 126, 214, 0.4);
+  margin-top: var(--space-md);
+}
+
+.player-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(28, 126, 214, 0.6);
+}
+
+.player-submit-btn:disabled {
+  background: #495057;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* 选手列表 */
+.player-list {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 10px;
+}
+
+.player-item {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.player-item:hover {
+  transform: translateX(5px);
+}
+
+.player-item.current {
+  background: rgba(77, 171, 247, 0.2);
+  border: 2px solid rgba(77, 171, 247, 0.5);
+}
+
+.player-name {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.player-score {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffd43b;
+}
+
+.player-rank {
+  position: absolute;
+  left: -15px;
+  top: 10px;
+  font-size: 0.9rem;
+  background: #ffd43b;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  font-weight: 700;
+  color: #333;
+}
+
+.score-change {
+  position: absolute;
+  right: 20px;
+  top: -15px;
+  font-weight: 700;
+  animation: fadeUp 1.5s forwards;
+  font-size: 1.1rem;
+}
+
+/* 背景选择器 */
+.player-bg-selector {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  display: flex;
+  gap: var(--space-md);
+  z-index: 100;
+}
+
+.player-bg-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  border: 3px solid white;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: var(--transition);
+}
+
+.player-bg-btn:hover {
+  transform: translateY(-5px);
+}
+
+.player-bg-btn.active {
+  border-color: #4dabf7;
+  box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.5);
+}
+
+.player-bg1 { background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c); }
+.player-bg2 { background: linear-gradient(135deg, #0f4c75, #3282b8, #0f4c75); }
+.player-bg3 { background: linear-gradient(135deg, #1d2b64, #f8cd5a, #1d2b64); }
+.player-bg4 { background: linear-gradient(135deg, #2c3e50, #4ca1af, #2c3e50); }
+
+/* ====================== 动画效果 ====================== */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-50px); }
+}
+
+/* ====================== 响应式设计 ====================== */
+@media (max-width: 1200px) {
+  .player-options-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .player-main-content {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .player-card {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .player-header {
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+  }
+  
+  .player-info, .timer-container {
+    align-items: center;
+  }
+  
+  .player-bg-selector {
+    bottom: var(--space-sm);
+    right: var(--space-sm);
+  }
+  
+  .player-bg-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
